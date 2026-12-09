@@ -1,0 +1,454 @@
+[
+    {
+        "id": "289e293d488850cc",
+        "type": "tab",
+        "label": "Smart Street Light",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ba69da5896f9235b",
+        "type": "serial in",
+        "z": "289e293d488850cc",
+        "name": "",
+        "serial": "d3105dcb06d5caba",
+        "x": 70,
+        "y": 240,
+        "wires": [
+            [
+                "bea447451f7404e7",
+                "b3bdc33be9387aa8"
+            ]
+        ]
+    },
+    {
+        "id": "bea447451f7404e7",
+        "type": "debug",
+        "z": "289e293d488850cc",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 240,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "b3bdc33be9387aa8",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Check sensor data",
+        "func": "// Read the message from the Arduino and remove extra spaces.\nlet text = String(msg.payload).trim();\n\n// Check for a light value followed by a distance, or \"No echo\".\nlet match = text.match(/^(\\d+)\\s*\\|\\s*Distance:\\s*(?:(\\d+(?:\\.\\d+)?)\\s*cm|(No echo))$/);\n\nif (!match) {\n    return null; // Ignore messages that do not match.\n}\n\nlet light = Number(match[1]);\nlet distance = match[2] === undefined ? null : Number(match[2]);\n\n// Reject light values outside the Arduino's expected range.\nif (light < 0 || light > 1023) {\n    return null;\n}\n\nmsg.payload = {\n    light: light,\n    distance: distance\n};\n\nmsg.payload.lightPercent = Math.round(light / 1023 * 100);\nmsg.topic = \"Light level\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 240,
+        "wires": [
+            [
+                "9c6da5fa0bbbb040",
+                "2f99aec44067253b",
+                "d8821141af7f2843",
+                "00116dcdcdfb9490",
+                "9f65d7490ff5c139"
+            ]
+        ]
+    },
+    {
+        "id": "9c6da5fa0bbbb040",
+        "type": "debug",
+        "z": "289e293d488850cc",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "d8821141af7f2843",
+        "type": "ui-gauge",
+        "z": "289e293d488850cc",
+        "name": "light level",
+        "group": "92048ba4bb7a6e75",
+        "order": 1,
+        "value": "payload.light",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light level (raw)",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1023",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 640,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2f99aec44067253b",
+        "type": "ui-gauge",
+        "z": "289e293d488850cc",
+        "name": "Distance",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "value": "payload.distance",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Distance",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "200",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 440,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6ccd36e45235f7d4",
+        "type": "inject",
+        "z": "289e293d488850cc",
+        "name": "Test Guage",
+        "props": [
+            {
+                "p": "payload.light",
+                "v": "100",
+                "vt": "num"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 390,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "00116dcdcdfb9490",
+        "type": "ui-chart",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "name": "Light History",
+        "label": "light level over time",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "light level raw",
+        "yAxisProperty": "payload.light",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1023",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 230,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9f65d7490ff5c139",
+        "type": "ui-gauge",
+        "z": "289e293d488850cc",
+        "name": "Light percentage",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "value": "payload.lightPercent",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Relative light level",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 650,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d3105dcb06d5caba",
+        "type": "serial-port",
+        "name": "Arduino",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "92048ba4bb7a6e75",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "355ba70da061362c",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "355ba70da061362c",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "6485c80e6a4b3cfc",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "a811cde837a21d3d",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6485c80e6a4b3cfc",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "a811cde837a21d3d",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "712e60fea540a003",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "@flowfuse/node-red-dashboard": "1.38.0"
+        }
+    }
+]
