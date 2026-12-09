@@ -43,20 +43,22 @@
         "type": "function",
         "z": "289e293d488850cc",
         "name": "Check sensor data",
-        "func": "// Read the message from the Arduino and remove extra spaces.\nlet text = String(msg.payload).trim();\n\n// Check for a light value followed by a distance, or \"No echo\".\nlet match = text.match(/^(\\d+)\\s*\\|\\s*Distance:\\s*(?:(\\d+(?:\\.\\d+)?)\\s*cm|(No echo))$/);\n\nif (!match) {\n    return null; // Ignore messages that do not match.\n}\n\nlet light = Number(match[1]);\nlet distance = match[2] === undefined ? null : Number(match[2]);\n\n// Reject light values outside the Arduino's expected range.\nif (light < 0 || light > 1023) {\n    return null;\n}\n\nmsg.payload = {\n    light: light,\n    distance: distance\n};\n\nreturn msg;\n",
+        "func": "// Read the message from the Arduino and remove extra spaces.\nlet text = String(msg.payload).trim();\n\n// Check for a light value followed by a distance, or \"No echo\".\nlet match = text.match(/^(\\d+)\\s*\\|\\s*Distance:\\s*(?:(\\d+(?:\\.\\d+)?)\\s*cm|(No echo))$/);\n\nif (!match) {\n    return null; // Ignore messages that do not match.\n}\n\nlet light = Number(match[1]);\nlet distance = match[2] === undefined ? null : Number(match[2]);\n\n// Reject light values outside the Arduino's expected range.\nif (light < 0 || light > 1023) {\n    return null;\n}\n\nmsg.payload = {\n    light: light,\n    distance: distance\n};\n\nmsg.payload.lightPercent = Math.round(light / 1023 * 100);\nmsg.topic = \"Light level\";\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 470,
+        "x": 450,
         "y": 240,
         "wires": [
             [
                 "9c6da5fa0bbbb040",
                 "2f99aec44067253b",
-                "d8821141af7f2843"
+                "d8821141af7f2843",
+                "00116dcdcdfb9490",
+                "9f65d7490ff5c139"
             ]
         ]
     },
@@ -205,8 +207,124 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
+        "x": 390,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "00116dcdcdfb9490",
+        "type": "ui-chart",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "name": "Light History",
+        "label": "light level over time",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "light level raw",
+        "yAxisProperty": "payload.light",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1023",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 230,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9f65d7490ff5c139",
+        "type": "ui-gauge",
+        "z": "289e293d488850cc",
+        "name": "Light percentage",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "value": "payload.lightPercent",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Relative light level",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
         "x": 650,
-        "y": 460,
+        "y": 400,
         "wires": [
             []
         ]
@@ -325,7 +443,7 @@
         }
     },
     {
-        "id": "e8b8bca7546a998f",
+        "id": "712e60fea540a003",
         "type": "global-config",
         "env": [],
         "modules": {
