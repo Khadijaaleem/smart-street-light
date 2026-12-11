@@ -1,0 +1,629 @@
+[
+    {
+        "id": "289e293d488850cc",
+        "type": "tab",
+        "label": "Smart Street Light",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ba69da5896f9235b",
+        "type": "serial in",
+        "z": "289e293d488850cc",
+        "name": "",
+        "serial": "d3105dcb06d5caba",
+        "x": 90,
+        "y": 360,
+        "wires": [
+            [
+                "bea447451f7404e7",
+                "b3bdc33be9387aa8"
+            ]
+        ]
+    },
+    {
+        "id": "bea447451f7404e7",
+        "type": "debug",
+        "z": "289e293d488850cc",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 280,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "b3bdc33be9387aa8",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Check sensor data",
+        "func": "// Read the message from the Arduino and remove extra spaces.\nlet text = String(msg.payload).trim();\n\n// Check for a light value followed by a distance, or \"No echo\".\nlet match = text.match(/^(\\d+)\\s*\\|\\s*Distance:\\s*(?:(\\d+(?:\\.\\d+)?)\\s*cm|(No echo))$/);\n\nif (!match) {\n    return null; // Ignore messages that do not match.\n}\n\nlet light = Number(match[1]);\nlet distance = match[2] === undefined ? null : Number(match[2]);\n\n// Reject light values outside the Arduino's expected range.\nif (light < 0 || light > 1023) {\n    return null;\n}\n\nmsg.payload = {\n    light: light,\n    distance: distance\n};\n\nmsg.payload.lightPercent = Math.round(light / 1023 * 100);\nmsg.topic = \"Light level\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 400,
+        "wires": [
+            [
+                "9c6da5fa0bbbb040",
+                "2f99aec44067253b",
+                "d8821141af7f2843",
+                "00116dcdcdfb9490",
+                "9f65d7490ff5c139",
+                "2b20fc14425e6bac",
+                "ccfdd56ac12eba6e",
+                "4c1fdff66177f68a"
+            ]
+        ]
+    },
+    {
+        "id": "9c6da5fa0bbbb040",
+        "type": "debug",
+        "z": "289e293d488850cc",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "d8821141af7f2843",
+        "type": "ui-gauge",
+        "z": "289e293d488850cc",
+        "name": "light level",
+        "group": "92048ba4bb7a6e75",
+        "order": 1,
+        "value": "payload.light",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light level (raw)",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1023",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 580,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2f99aec44067253b",
+        "type": "ui-gauge",
+        "z": "289e293d488850cc",
+        "name": "Distance",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "value": "payload.distance",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Distance",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "200",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 580,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6ccd36e45235f7d4",
+        "type": "inject",
+        "z": "289e293d488850cc",
+        "name": "Test Guage",
+        "props": [
+            {
+                "p": "payload.light",
+                "v": "100",
+                "vt": "num"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 130,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "00116dcdcdfb9490",
+        "type": "ui-chart",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "name": "Light History",
+        "label": "light level over time",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "light level raw",
+        "yAxisProperty": "payload.light",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1023",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 550,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9f65d7490ff5c139",
+        "type": "ui-gauge",
+        "z": "289e293d488850cc",
+        "name": "Light percentage",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "value": "payload.lightPercent",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Relative light level",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 650,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2b20fc14425e6bac",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Darkness alert",
+        "func": "if (msg.payload.light < 300) {\n    msg.payload = \"🌙 Darkness detected\";\n} else {\n    msg.payload = \"☀️ Bright surroundings\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 360,
+        "wires": [
+            [
+                "bcc7c30dc4daedb7"
+            ]
+        ]
+    },
+    {
+        "id": "bcc7c30dc4daedb7",
+        "type": "ui-text",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Light status",
+        "label": "Street light status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 610,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "ccfdd56ac12eba6e",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Light moving average",
+        "func": "// Get the saved list, or create an empty one.\n// If the reset button was pressed, clear the saved readings.\nif (msg.payload === \"reset\") {\n    context.set(\"readings\", []);\n    msg.payload = \"Waiting for readings\";\n    return msg;\n}\nlet readings = context.get(\"readings\") || [];\n\n// Add the newest light reading.\nreadings.push(msg.payload.light);\n\n// If there are more than 10 readings, remove the oldest.\nif (readings.length > 10) {\n    readings.shift();\n}\n\n// Save the updated list.\ncontext.set(\"readings\", readings);\n\n// Add all the readings together.\nlet total = 0;\n\nfor (let i = 0; i < readings.length; i++) {\n    total = total + readings[i];\n}\n\n// Calculate the average and round it.\nlet average = total / readings.length;\nmsg.payload = Math.round(average);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 520,
+        "wires": [
+            [
+                "1d74d2751d809d7f"
+            ]
+        ]
+    },
+    {
+        "id": "1d74d2751d809d7f",
+        "type": "ui-text",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Average light",
+        "label": "Average light (last 10 readings)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 630,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "4c1fdff66177f68a",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Detection counter",
+        "func": "// Read the current distance.\n// If the reset button was pressed, clear the count.\nif (msg.payload === \"reset\") {\n    context.set(\"count\", 0);\n    context.set(\"wasNear\", null);\n    msg.payload = 0;\n    return msg;\n}\nlet distance = msg.payload.distance;\n\n// Get the saved count and previous detection state.\nlet count = context.get(\"count\") || 0;\nlet wasNear = context.get(\"wasNear\") || false;\n\n// Ignore \"No echo\" readings.\nif (distance === null) {\n    return null;\n}\n\nlet isNear = distance < 20;\n\n// Count only when an object enters the near area.\nif (isNear && !wasNear) {\n    count = count + 1;\n}\n\n// Remember the count and state for the next reading.\ncontext.set(\"count\", count);\ncontext.set(\"wasNear\", isNear);\n\nmsg.payload = count;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 780,
+        "wires": [
+            [
+                "b0cbd01cfbe3471e"
+            ]
+        ]
+    },
+    {
+        "id": "b0cbd01cfbe3471e",
+        "type": "ui-text",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Detection count",
+        "label": "Objects detected",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 600,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "b6347252270a6569",
+        "type": "ui-button",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "name": "Reset statistics",
+        "label": "Reset statistics",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 220,
+        "y": 700,
+        "wires": [
+            [
+                "4c1fdff66177f68a",
+                "ccfdd56ac12eba6e"
+            ]
+        ]
+    },
+    {
+        "id": "d3105dcb06d5caba",
+        "type": "serial-port",
+        "name": "Arduino",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "92048ba4bb7a6e75",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "355ba70da061362c",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "355ba70da061362c",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "6485c80e6a4b3cfc",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "a811cde837a21d3d",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6485c80e6a4b3cfc",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "a811cde837a21d3d",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "57b6c23cb8435888",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "@flowfuse/node-red-dashboard": "1.38.0"
+        }
+    }
+]
