@@ -13,8 +13,8 @@
         "z": "289e293d488850cc",
         "name": "",
         "serial": "d3105dcb06d5caba",
-        "x": 70,
-        "y": 240,
+        "x": 90,
+        "y": 360,
         "wires": [
             [
                 "bea447451f7404e7",
@@ -34,8 +34,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 240,
-        "y": 240,
+        "x": 280,
+        "y": 320,
         "wires": []
     },
     {
@@ -50,15 +50,18 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 450,
-        "y": 240,
+        "x": 330,
+        "y": 400,
         "wires": [
             [
                 "9c6da5fa0bbbb040",
                 "2f99aec44067253b",
                 "d8821141af7f2843",
                 "00116dcdcdfb9490",
-                "9f65d7490ff5c139"
+                "9f65d7490ff5c139",
+                "2b20fc14425e6bac",
+                "ccfdd56ac12eba6e",
+                "4c1fdff66177f68a"
             ]
         ]
     },
@@ -74,8 +77,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 240,
+        "x": 540,
+        "y": 180,
         "wires": []
     },
     {
@@ -126,8 +129,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 640,
-        "y": 320,
+        "x": 580,
+        "y": 240,
         "wires": [
             []
         ]
@@ -180,8 +183,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 440,
-        "y": 360,
+        "x": 580,
+        "y": 660,
         "wires": [
             []
         ]
@@ -207,8 +210,8 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
-        "x": 390,
-        "y": 500,
+        "x": 130,
+        "y": 560,
         "wires": [
             []
         ]
@@ -269,8 +272,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 230,
-        "y": 360,
+        "x": 550,
+        "y": 720,
         "wires": [
             []
         ]
@@ -324,9 +327,181 @@
         "styleGlow": false,
         "className": "",
         "x": 650,
-        "y": 400,
+        "y": 300,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "2b20fc14425e6bac",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Darkness alert",
+        "func": "if (msg.payload.light < 300) {\n    msg.payload = \"🌙 Darkness detected\";\n} else {\n    msg.payload = \"☀️ Bright surroundings\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 360,
+        "wires": [
+            [
+                "bcc7c30dc4daedb7"
+            ]
+        ]
+    },
+    {
+        "id": "bcc7c30dc4daedb7",
+        "type": "ui-text",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Light status",
+        "label": "Street light status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 610,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "ccfdd56ac12eba6e",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Light moving average",
+        "func": "// Get the saved list, or create an empty one.\n// If the reset button was pressed, clear the saved readings.\nif (msg.payload === \"reset\") {\n    context.set(\"readings\", []);\n    msg.payload = \"Waiting for readings\";\n    return msg;\n}\nlet readings = context.get(\"readings\") || [];\n\n// Add the newest light reading.\nreadings.push(msg.payload.light);\n\n// If there are more than 10 readings, remove the oldest.\nif (readings.length > 10) {\n    readings.shift();\n}\n\n// Save the updated list.\ncontext.set(\"readings\", readings);\n\n// Add all the readings together.\nlet total = 0;\n\nfor (let i = 0; i < readings.length; i++) {\n    total = total + readings[i];\n}\n\n// Calculate the average and round it.\nlet average = total / readings.length;\nmsg.payload = Math.round(average);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 520,
+        "wires": [
+            [
+                "1d74d2751d809d7f"
+            ]
+        ]
+    },
+    {
+        "id": "1d74d2751d809d7f",
+        "type": "ui-text",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Average light",
+        "label": "Average light (last 10 readings)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 630,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "4c1fdff66177f68a",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Detection counter",
+        "func": "// Read the current distance.\n// If the reset button was pressed, clear the count.\nif (msg.payload === \"reset\") {\n    context.set(\"count\", 0);\n    context.set(\"wasNear\", null);\n    msg.payload = 0;\n    return msg;\n}\nlet distance = msg.payload.distance;\n\n// Get the saved count and previous detection state.\nlet count = context.get(\"count\") || 0;\nlet wasNear = context.get(\"wasNear\") || false;\n\n// Ignore \"No echo\" readings.\nif (distance === null) {\n    return null;\n}\n\nlet isNear = distance < 20;\n\n// Count only when an object enters the near area.\nif (isNear && !wasNear) {\n    count = count + 1;\n}\n\n// Remember the count and state for the next reading.\ncontext.set(\"count\", count);\ncontext.set(\"wasNear\", isNear);\n\nmsg.payload = count;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 780,
+        "wires": [
+            [
+                "b0cbd01cfbe3471e"
+            ]
+        ]
+    },
+    {
+        "id": "b0cbd01cfbe3471e",
+        "type": "ui-text",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Detection count",
+        "label": "Objects detected",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 600,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "b6347252270a6569",
+        "type": "ui-button",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "name": "Reset statistics",
+        "label": "Reset statistics",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 220,
+        "y": 700,
+        "wires": [
+            [
+                "4c1fdff66177f68a",
+                "ccfdd56ac12eba6e"
+            ]
         ]
     },
     {
@@ -443,7 +618,7 @@
         }
     },
     {
-        "id": "712e60fea540a003",
+        "id": "57b6c23cb8435888",
         "type": "global-config",
         "env": [],
         "modules": {
