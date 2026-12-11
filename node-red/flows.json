@@ -70,7 +70,7 @@
         "type": "debug",
         "z": "289e293d488850cc",
         "name": "debug 3",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -505,6 +505,142 @@
         ]
     },
     {
+        "id": "e428b809a6f40d99",
+        "type": "serial out",
+        "z": "289e293d488850cc",
+        "name": "Commands to Arduino",
+        "serial": "d3105dcb06d5caba",
+        "x": 240,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "db01db5443797f3e",
+        "type": "ui-switch",
+        "z": "289e293d488850cc",
+        "name": "Mode switch",
+        "label": "Automatic mode",
+        "group": "92048ba4bb7a6e75",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 230,
+        "y": 780,
+        "wires": [
+            [
+                "1c18c2a8e2256116"
+            ]
+        ]
+    },
+    {
+        "id": "1c18c2a8e2256116",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Mode command",
+        "func": "if (msg.payload === true) {\n    msg.payload = \"AUTO\\n\";\n} else if (msg.payload === false) {\n    msg.payload = \"MANUAL\\n\";\n} else {\n    return null;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 840,
+        "wires": [
+            [
+                "e428b809a6f40d99",
+                "9f3769b020a534f0"
+            ]
+        ]
+    },
+    {
+        "id": "9f3769b020a534f0",
+        "type": "debug",
+        "z": "289e293d488850cc",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "a82f907ebc2af879",
+        "type": "ui-slider",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "name": "Manual brightness",
+        "label": "Manual brightness (0–255)",
+        "tooltip": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 0,
+        "max": "225",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 230,
+        "y": 1040,
+        "wires": [
+            [
+                "a5e1afe728261fcd"
+            ]
+        ]
+    },
+    {
+        "id": "a5e1afe728261fcd",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Brightness command",
+        "func": "let brightness = Number(msg.payload);\n\n// Accept whole numbers from 0 to 255.\nif (!Number.isInteger(brightness) || brightness < 0 || brightness > 255) {\n    return null;\n}\n\n// Add a label and end-of-line marker for the Arduino.\nmsg.payload = \"BRIGHT:\" + brightness + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 980,
+        "wires": [
+            [
+                "e428b809a6f40d99"
+            ]
+        ]
+    },
+    {
         "id": "d3105dcb06d5caba",
         "type": "serial-port",
         "name": "Arduino",
@@ -618,7 +754,7 @@
         }
     },
     {
-        "id": "57b6c23cb8435888",
+        "id": "f7956a3dd99f7d29",
         "type": "global-config",
         "env": [],
         "modules": {
