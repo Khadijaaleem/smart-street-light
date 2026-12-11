@@ -337,7 +337,7 @@
         "type": "function",
         "z": "289e293d488850cc",
         "name": "Darkness alert",
-        "func": "if (msg.payload.light < 300) {\n    msg.payload = \"🌙 Darkness detected\";\n} else {\n    msg.payload = \"☀️ Bright surroundings\";\n}\n\nreturn msg;",
+        "func": "// Use the saved threshold, or 300 if none has been chosen.\nlet threshold = flow.get(\"darknessThreshold\");\n\nif (threshold === undefined) {\n    threshold = 300;\n}\n\nif (msg.payload.light < threshold) {\n    msg.payload = \"🌙 Darkness detected\";\n} else {\n    msg.payload = \"☀️ Bright surroundings\";\n}\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -510,8 +510,8 @@
         "z": "289e293d488850cc",
         "name": "Commands to Arduino",
         "serial": "d3105dcb06d5caba",
-        "x": 240,
-        "y": 900,
+        "x": 220,
+        "y": 940,
         "wires": []
     },
     {
@@ -612,8 +612,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 230,
-        "y": 1040,
+        "x": 490,
+        "y": 1080,
         "wires": [
             [
                 "a5e1afe728261fcd"
@@ -632,8 +632,63 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 240,
-        "y": 980,
+        "x": 440,
+        "y": 1000,
+        "wires": [
+            [
+                "e428b809a6f40d99"
+            ]
+        ]
+    },
+    {
+        "id": "abe5d6cf14f9391e",
+        "type": "ui-slider",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "name": "Darkness threshold",
+        "label": "Darkness threshold (raw)",
+        "tooltip": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 0,
+        "max": "1023",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 170,
+        "y": 1140,
+        "wires": [
+            [
+                "eabd43dbcb67d82a"
+            ]
+        ]
+    },
+    {
+        "id": "eabd43dbcb67d82a",
+        "type": "function",
+        "z": "289e293d488850cc",
+        "name": "Darkness threshold command",
+        "func": "let threshold = Number(msg.payload);\n\n// Accept whole numbers within the sensor's raw range.\nif (!Number.isInteger(threshold) || threshold < 0 || threshold > 1023) {\n    return null;\n}\n\n// Remember the chosen value for the dashboard alert.\nflow.set(\"darknessThreshold\", threshold);\n\n// Prepare a command for the Arduino.\nmsg.payload = \"DARK:\" + threshold + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 190,
+        "y": 1080,
         "wires": [
             [
                 "e428b809a6f40d99"
@@ -754,7 +809,7 @@
         }
     },
     {
-        "id": "f7956a3dd99f7d29",
+        "id": "710139bf028a4149",
         "type": "global-config",
         "env": [],
         "modules": {
