@@ -8,7 +8,7 @@ const int trigPin = 7;
 const int echoPin = 8;
 const int receiverPin = 2;
 
-const int darknessThreshold = 300;
+int darknessThreshold = 300;
 const int distanceThreshold = 20; // centimetres
 
 // These are the hexadecimal codes shown in Serial Monitor.
@@ -59,7 +59,6 @@ void checkRemote() {
     IrReceiver.resume();
   }
 }
-
 void checkDashboard() {
   if (Serial.available() > 0) {
     String command = Serial.readStringUntil('\n');
@@ -78,6 +77,13 @@ void checkDashboard() {
 
       if (value >= 0 && value <= 255) {
         manualBrightness = value;
+      }
+
+    } else if (command.startsWith("DARK:")) {
+      int value = command.substring(5).toInt();
+
+      if (value >= 0 && value <= 1023) {
+        darknessThreshold = value;
       }
     }
   }
