@@ -13,8 +13,8 @@
         "z": "289e293d488850cc",
         "name": "",
         "serial": "d3105dcb06d5caba",
-        "x": 90,
-        "y": 360,
+        "x": 270,
+        "y": 400,
         "wires": [
             [
                 "bea447451f7404e7",
@@ -34,7 +34,7 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 280,
+        "x": 440,
         "y": 320,
         "wires": []
     },
@@ -50,8 +50,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 330,
-        "y": 400,
+        "x": 470,
+        "y": 420,
         "wires": [
             [
                 "9c6da5fa0bbbb040",
@@ -77,7 +77,7 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 540,
+        "x": 760,
         "y": 180,
         "wires": []
     },
@@ -129,8 +129,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 580,
-        "y": 240,
+        "x": 780,
+        "y": 220,
         "wires": [
             []
         ]
@@ -183,8 +183,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 580,
-        "y": 660,
+        "x": 780,
+        "y": 600,
         "wires": [
             []
         ]
@@ -210,8 +210,8 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
-        "x": 130,
-        "y": 560,
+        "x": 510,
+        "y": 240,
         "wires": [
             []
         ]
@@ -272,8 +272,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 550,
-        "y": 720,
+        "x": 750,
+        "y": 660,
         "wires": [
             []
         ]
@@ -326,8 +326,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 650,
-        "y": 300,
+        "x": 790,
+        "y": 280,
         "wires": [
             []
         ]
@@ -344,8 +344,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 620,
-        "y": 360,
+        "x": 780,
+        "y": 340,
         "wires": [
             [
                 "bcc7c30dc4daedb7"
@@ -372,8 +372,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 610,
-        "y": 460,
+        "x": 770,
+        "y": 420,
         "wires": []
     },
     {
@@ -388,8 +388,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 620,
-        "y": 520,
+        "x": 800,
+        "y": 480,
         "wires": [
             [
                 "1d74d2751d809d7f"
@@ -416,8 +416,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 630,
-        "y": 600,
+        "x": 790,
+        "y": 560,
         "wires": []
     },
     {
@@ -432,8 +432,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 570,
-        "y": 780,
+        "x": 730,
+        "y": 720,
         "wires": [
             [
                 "b0cbd01cfbe3471e"
@@ -460,8 +460,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 600,
-        "y": 860,
+        "x": 720,
+        "y": 780,
         "wires": []
     },
     {
@@ -495,8 +495,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 220,
-        "y": 700,
+        "x": 500,
+        "y": 520,
         "wires": [
             [
                 "4c1fdff66177f68a",
@@ -510,8 +510,8 @@
         "z": "289e293d488850cc",
         "name": "Commands to Arduino",
         "serial": "d3105dcb06d5caba",
-        "x": 220,
-        "y": 940,
+        "x": 480,
+        "y": 680,
         "wires": []
     },
     {
@@ -520,7 +520,7 @@
         "z": "289e293d488850cc",
         "name": "Mode switch",
         "label": "Automatic mode",
-        "group": "92048ba4bb7a6e75",
+        "group": "ea75d9e2a5cd8a5c",
         "order": 0,
         "width": 0,
         "height": 0,
@@ -540,8 +540,8 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 230,
-        "y": 780,
+        "x": 190,
+        "y": 500,
         "wires": [
             [
                 "1c18c2a8e2256116"
@@ -560,8 +560,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 240,
-        "y": 840,
+        "x": 220,
+        "y": 580,
         "wires": [
             [
                 "e428b809a6f40d99",
@@ -581,15 +581,15 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 460,
-        "y": 920,
+        "x": 420,
+        "y": 600,
         "wires": []
     },
     {
         "id": "a82f907ebc2af879",
         "type": "ui-slider",
         "z": "289e293d488850cc",
-        "group": "92048ba4bb7a6e75",
+        "group": "ea75d9e2a5cd8a5c",
         "name": "Manual brightness",
         "label": "Manual brightness (0–255)",
         "tooltip": "",
@@ -613,7 +613,7 @@
         "colorThumb": "",
         "showTextField": false,
         "x": 490,
-        "y": 1080,
+        "y": 840,
         "wires": [
             [
                 "a5e1afe728261fcd"
@@ -632,8 +632,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 440,
-        "y": 1000,
+        "x": 220,
+        "y": 680,
         "wires": [
             [
                 "e428b809a6f40d99"
@@ -644,7 +644,7 @@
         "id": "abe5d6cf14f9391e",
         "type": "ui-slider",
         "z": "289e293d488850cc",
-        "group": "92048ba4bb7a6e75",
+        "group": "ea75d9e2a5cd8a5c",
         "name": "Darkness threshold",
         "label": "Darkness threshold (raw)",
         "tooltip": "",
@@ -667,8 +667,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 170,
-        "y": 1140,
+        "x": 230,
+        "y": 840,
         "wires": [
             [
                 "eabd43dbcb67d82a"
@@ -687,12 +687,37 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 190,
-        "y": 1080,
+        "x": 210,
+        "y": 780,
         "wires": [
             [
                 "e428b809a6f40d99"
             ]
+        ]
+    },
+    {
+        "id": "b99e1bf197d7d75a",
+        "type": "ui-template",
+        "z": "289e293d488850cc",
+        "group": "92048ba4bb7a6e75",
+        "page": "",
+        "ui": "",
+        "name": "Dashboard heading",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"street-heading\">\n    <h2>💡 Smart Street Light</h2>\n    <p>Live monitoring for a smarter street</p>\n  </div>\n</template>\n\n<style>\n.street-heading {\n  background-color: #17365d;\n  color: white;\n  padding: 18px;\n  border-radius: 12px;\n  text-align: center;\n}\n\n.street-heading h2 {\n  margin: 0;\n}\n\n.street-heading p {\n  margin: 6px 0 0;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 770,
+        "y": 840,
+        "wires": [
+            []
         ]
     },
     {
@@ -732,6 +757,22 @@
         "tab": ""
     },
     {
+        "id": "ea75d9e2a5cd8a5c",
+        "type": "ui-group",
+        "name": "Street light controls",
+        "page": "67d5a13de83a47bc",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
         "id": "355ba70da061362c",
         "type": "ui-page",
         "name": "Page 1",
@@ -765,6 +806,44 @@
         "tabs": [],
         "untabbedGroups": "tabs",
         "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "67d5a13de83a47bc",
+        "type": "ui-page",
+        "name": "Settings",
+        "ui": "6485c80e6a4b3cfc",
+        "path": "/settings",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "07a2c4f69726e8c3",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": -1,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -809,7 +888,26 @@
         }
     },
     {
-        "id": "710139bf028a4149",
+        "id": "07a2c4f69726e8c3",
+        "type": "ui-theme",
+        "name": "Street Light Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "30161a1924de3284",
         "type": "global-config",
         "env": [],
         "modules": {
