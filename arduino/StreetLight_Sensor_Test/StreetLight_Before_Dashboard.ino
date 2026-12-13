@@ -133,5 +133,5 @@ void loop() {
     Serial.println(" cm");
   }
 
-  delay(200);
+  delay(500);
 }
