@@ -27,7 +27,7 @@ I chose **Tier 2** for this project.
 - [x] Darkness threshold can be changed from the dashboard
 - [x] Dashboard has two pages: Live monitoring and Settings
 - [x] HTML and CSS are used for the dashboard heading
-
+The IR remote and receiver are components I had not used in class.
 ## How my system works
 
 ### Automatic mode
